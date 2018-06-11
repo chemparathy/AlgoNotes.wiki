@@ -1,2 +1,2 @@
 # LeetCode
-[BackTracking](https://github.com/chemparathy/AlgoNotes/wiki/BackTracking)
+1. [BackTracking](https://github.com/chemparathy/AlgoNotes/wiki/BackTracking)
