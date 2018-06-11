@@ -107,6 +107,35 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
     }
 }
 ```
+source: [2,3]
+target = 5
+![screen shot 2018-06-10 at 10 44 58 pm](https://user-images.githubusercontent.com/39496148/41214387-05326bec-6d00-11e8-8f42-85dd9b98fc22.png)
+
+
+```
+// Considering root node as 0 
+public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> resultList = new ArrayList<>();
+        Arrays.sort(candidates);
+        backtrack(resultList, new ArrayList<>(), candidates, target,0, 0);
+        return resultList;
+    }
+
+    private void backtrack(List<List<Integer>> resultList, List<Integer> pathList,
+                           int[] nums, int target, int sum, int start) {
+        if(sum  > target) return;
+        else if(sum == target ) {
+            resultList.add(new ArrayList<>(pathList));
+        } else {
+            for(int i=start; i<nums.length; i++) {
+                pathList.add(nums[i]);
+                backtrack(resultList, pathList, nums, target, sum + nums[i], i);
+                pathList.remove(pathList.size()-1);
+            }
+        }
+    }
+```
+
 Combination Sum II (can't reuse same element) : https://leetcode.com/problems/combination-sum-ii/
 ```
 public List<List<Integer>> combinationSum2(int[] nums, int target) {
